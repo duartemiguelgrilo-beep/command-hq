@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command HQ — Crypto & Forex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#080810;--bg1:#0e0e1a;--bg2:#14141f;--bg3:#1c1c2a;--border:#1e1e30;--border2:#2a2a40;--border3:#363650;--text:#ddddf5;--text2:#8888aa;--text3:#4a4a6a;--acc:#5b5bd6;--acc2:#3a3a9a;--green:#1fd18a;--gbg:#061a10;--amber:#f5a623;--red:#ff4d6d;--rbg:#1a0010;--pink:#e040fb;--pbg:#1a0020;}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Instrument Sans',sans-serif;font-size:13px;overflow:hidden;}
+.shell{display:flex;height:100vh;}
+.sb{width:210px;flex-shrink:0;background:var(--bg1);border-right:1px solid var(--border);display:flex;flex-direction:column;}
+.sb-logo{padding:16px 14px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;}
+.sb-gem{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#5b5bd6,#e040fb);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sb-gem svg{width:14px;height:14px;}
+.sb-nm{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--text);}
+.sb-st{font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;}
+.sb-nav{padding:10px 8px;flex:1;overflow-y:auto;}
+.sb-sec{font-size:9px;color:var(--text3);letter-spacing:.13em;text-transform:uppercase;padding:9px 8px 4px;font-weight:600;}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:12.5px;font-weight:500;transition:all .14s;margin:1px 0;}
+.ni:hover{background:var(--bg2);color:var(--text);}
+.ni.on{background:var(--bg3);color:var(--text);border:1px solid var(--border2);}
+.ni svg{width:14px;height:14px;flex-shrink:0;opacity:.65;}.ni.on svg{opacity:1;}
+.nbadge{margin-left:auto;font-size:9px;padding:2px 6px;border-radius:8px;font-family:'JetBrains Mono',monospace;}
+.nbadge.g{background:var(--gbg);color:var(--green);}
+.agr{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;color:var(--text2);transition:all .14s;margin:1px 0;}
+.agr:hover{background:var(--bg2);color:var(--text);}
+.agr.on{background:var(--bg2);color:var(--text);}
+.av{display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:'JetBrains Mono',monospace;font-weight:500;flex-shrink:0;}
+.av.mo{background:#1a1640;color:#a09aff;}.av.um{background:#1e0f00;color:#ff9a70;}.av.ai{background:#061a10;color:#3debb0;}.av.at{background:#061520;color:#80d8ff;}.av.ri{background:#1a0615;color:#f48fb1;}.av.usr{background:linear-gradient(135deg,#5b5bd6,#e040fb);color:#fff;}
+.ondot{width:5px;height:5px;border-radius:50%;background:var(--green);margin-left:auto;flex-shrink:0;}
+.sb-foot{border-top:1px solid var(--border);padding:10px 12px;}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.topbar{height:50px;background:var(--bg1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:10px;flex-shrink:0;}
+.tb-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--text);}
+.tb-div{width:1px;height:16px;background:var(--border2);}
+.tb-sub{font-size:11px;color:var(--text3);}
+.tb-sp{flex:1;}
+.tb-pill{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;border:1px solid var(--border2);background:var(--bg2);font-size:11px;color:var(--text2);font-family:'JetBrains Mono',monospace;}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:lp 2s infinite;}
+@keyframes lp{0%,100%{opacity:1;}50%{opacity:.3;}}
+.content{flex:1;overflow:hidden;display:flex;}
+.view{display:none;flex:1;overflow:hidden;}
+.view.on{display:flex;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+/* OVERVIEW */
+.ov-sc{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.kpi{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:14px;position:relative;overflow:hidden;}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.kpi.k1::before{background:var(--amber);}.kpi.k2::before{background:var(--green);}.kpi.k3::before{background:var(--acc);}.kpi.k4::before{background:var(--pink);}
+.kpi-l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.kpi-v{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:500;color:var(--text);}
+.kpi-c{font-family:'JetBrains Mono',monospace;font-size:10.5px;margin-top:5px;}
+.kpi-c.up{color:var(--green);}.kpi-c.dn{color:var(--red);}.kpi-c.nt{color:var(--text3);}
+.qa-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.qa{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all .15s;}
+.qa:hover{background:var(--bg2);border-color:var(--border2);transform:translateY(-2px);}
+.qa-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.qa-ico svg{width:16px;height:16px;}
+.qa-lbl{font-size:11px;font-weight:500;text-align:center;}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.panel{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:14px;}
+.panel-hd{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:11px;}
+.ov-ar{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;margin-bottom:5px;transition:all .14s;}
+.ov-ar:hover{border-color:var(--border2);}
+.ov-ar:last-child{margin-bottom:0;}
+.sm-btn{padding:3px 9px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:10.5px;cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all .12s;}
+.sm-btn:hover{color:var(--text);background:var(--bg3);}
+.ov-mr{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;margin-bottom:5px;transition:all .14s;}
+.ov-mr:hover{border-color:var(--border2);}
+.ov-mr:last-child{margin-bottom:0;}
+.src-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.src-ico.wa{background:#0a2018;}.src-ico.ig{background:#1a0820;}
+.src-ico svg{width:13px;height:13px;}
+.udot{width:6px;height:6px;border-radius:50%;}
+.udot.wa{background:var(--green);}.udot.ig{background:var(--pink);}
+.tkr{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;border-radius:8px;background:var(--bg2);border:1px solid var(--border);margin-bottom:5px;}
+.tkr:last-child{margin-bottom:0;}
+.ts{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);}
+.tc{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 7px;border-radius:5px;}
+.tc.up{color:var(--green);background:var(--gbg);}.tc.dn{color:var(--red);background:var(--rbg);}
+.qbta{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:9px 12px;font-family:'Instrument Sans',sans-serif;font-size:12.5px;color:var(--text);resize:none;height:70px;outline:none;line-height:1.5;}
+.qbta::placeholder{color:var(--text3);}
+.lbtn{margin-top:8px;width:100%;padding:10px;border-radius:9px;border:none;background:var(--acc);color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .14s;}
+.lbtn:hover{opacity:.85;transform:translateY(-1px);}
+/* CHAT */
+.chat-shell{display:flex;flex:1;overflow:hidden;}
+.clist{width:185px;flex-shrink:0;background:var(--bg1);border-right:1px solid var(--border);overflow-y:auto;padding:8px;}
+.cli{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;cursor:pointer;margin-bottom:2px;transition:all .14s;}
+.cli:hover{background:var(--bg2);}
+.cli.on{background:var(--bg3);border:1px solid var(--border2);}
+.cli-nm{font-size:13px;font-weight:500;color:var(--text);}
+.cli-la{font-size:10.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px;}
+.chat-main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.chat-hd{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.chat-hd-nm{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--text);}
+.chat-hd-role{font-size:10.5px;color:var(--text3);}
+.chat-hd-r{margin-left:auto;display:flex;gap:5px;}
+.hdbtn{padding:5px 10px;border-radius:7px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:11px;cursor:pointer;transition:all .14s;font-family:'Instrument Sans',sans-serif;display:flex;align-items:center;gap:4px;}
+.hdbtn:hover{background:var(--bg2);color:var(--text);}
+.hdbtn svg{width:11px;height:11px;}
+.msgs-area{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.msg{display:flex;gap:8px;align-items:flex-start;animation:mi .18s ease;}
+@keyframes mi{from{opacity:0;transform:translateY(3px);}to{opacity:1;}}
+.msg.user{flex-direction:row-reverse;}
+.bub{max-width:80%;padding:9px 13px;border-radius:13px;font-size:13px;line-height:1.65;color:var(--text);}
+.msg.agent .bub{background:var(--bg2);border:1px solid var(--border);border-radius:3px 13px 13px 13px;}
+.msg.user .bub{background:var(--acc2);border-radius:13px 3px 13px 13px;}
+.mt{font-size:9.5px;color:var(--text3);margin-top:3px;}
+.msg.user .mt{text-align:right;}
+.tbub{display:inline-flex;gap:3px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:3px 13px 13px 13px;align-items:center;}
+.td{width:4px;height:4px;border-radius:50%;background:var(--text3);animation:td 1.2s infinite;}
+.td:nth-child(2){animation-delay:.2s;}.td:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,80%,100%{opacity:.2;}40%{opacity:1;}}
+.sugs{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px 10px;}
+.sug{font-size:11.5px;padding:4px 10px;border-radius:8px;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);cursor:pointer;transition:all .12s;}
+.sug:hover{border-color:var(--border3);color:var(--text);}
+.inp-row{padding:11px 14px;border-top:1px solid var(--border);display:flex;gap:7px;flex-shrink:0;}
+.inp-row textarea{flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:8px 12px;font-family:'Instrument Sans',sans-serif;font-size:13px;color:var(--text);resize:none;height:40px;max-height:110px;outline:none;transition:border-color .14s;line-height:1.5;overflow-y:hidden;}
+.inp-row textarea:focus{border-color:var(--border3);}
+.inp-row textarea::placeholder{color:var(--text3);}
+.snd{width:40px;height:40px;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .14s;}
+.snd:disabled{opacity:.3;cursor:not-allowed;}
+.snd svg{width:16px;height:16px;}
+.empty-ch{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:2rem;}
+.ec-nm{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--text);}
+.ec-desc{font-size:12.5px;color:var(--text3);text-align:center;max-width:250px;line-height:1.6;}
+/* INBOX */
+.ib-shell{display:flex;flex:1;overflow:hidden;}
+.ib-panel{width:270px;flex-shrink:0;background:var(--bg1);border-right:1px solid var(--border);display:flex;flex-direction:column;}
+.itabs{display:flex;border-bottom:1px solid var(--border);}
+.itab{flex:1;padding:11px;text-align:center;font-size:12px;font-weight:500;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all .14s;display:flex;align-items:center;justify-content:center;gap:5px;}
+.itab:hover{color:var(--text2);}
+.itab.wa.on{color:var(--green);border-bottom-color:var(--green);}
+.itab.ig.on{color:var(--pink);border-bottom-color:var(--pink);}
+.itab svg{width:13px;height:13px;}
+.isrch{padding:9px 11px;border-bottom:1px solid var(--border);}
+.isrch input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:6px 11px;font-family:'Instrument Sans',sans-serif;font-size:12.5px;color:var(--text);outline:none;}
+.isrch input::placeholder{color:var(--text3);}
+.conv-list{flex:1;overflow-y:auto;}
+.crow{display:flex;align-items:center;gap:9px;padding:10px 13px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .12s;}
+.crow:hover{background:var(--bg2);}
+.crow.on{background:var(--bg2);}
+.cav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:#fff;}
+.cinfo{flex:1;min-width:0;}
+.cnm{font-size:12.5px;font-weight:500;color:var(--text);}
+.clast{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cmeta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;}
+.ctime{font-size:9.5px;color:var(--text3);}
+.cunr{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 6px;border-radius:8px;}
+.cunr.wa{background:var(--gbg);color:var(--green);}.cunr.ig{background:var(--pbg);color:var(--pink);}
+.ib-main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.ich{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.ich-nm{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--text);}
+.ich-src{font-size:10.5px;color:var(--text3);display:flex;align-items:center;gap:4px;}
+.ich-r{margin-left:auto;}
+.ai-rsp-btn{padding:5px 11px;border-radius:7px;border:1px solid var(--acc2);background:rgba(91,91,214,.15);color:#c0c0ff;font-size:11px;font-weight:500;cursor:pointer;font-family:'Instrument Sans',sans-serif;display:flex;align-items:center;gap:5px;}
+.ai-rsp-btn:hover{background:rgba(91,91,214,.25);}
+.ai-rsp-btn svg{width:11px;height:11px;}
+.ib-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:7px;}
+.im{display:flex;gap:7px;align-items:flex-end;}
+.im.out{flex-direction:row-reverse;}
+.im-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:700;flex-shrink:0;color:#fff;}
+.ibub{max-width:76%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.6;color:var(--text);}
+.im.in .ibub{background:var(--bg2);border:1px solid var(--border);border-radius:3px 12px 12px 12px;}
+.im.out .ibub{background:var(--acc2);border-radius:12px 3px 12px 12px;}
+.itime{font-size:9.5px;color:var(--text3);margin-bottom:1px;}
+.ai-bar{padding:6px 14px 0;display:flex;align-items:center;gap:6px;border-top:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;}
+.ai-lbl{font-size:10px;color:var(--text3);white-space:nowrap;}
+.ai-chip{font-size:11px;padding:3px 9px;border-radius:6px;border:1px solid var(--border2);background:var(--bg2);color:var(--acc);cursor:pointer;white-space:nowrap;}
+.ai-chip:hover{background:var(--bg3);}
+.ib-inp{padding:11px 14px;border-top:1px solid var(--border);display:flex;gap:7px;flex-shrink:0;}
+.ib-inp textarea{flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:8px 12px;font-family:'Instrument Sans',sans-serif;font-size:13px;color:var(--text);resize:none;height:40px;max-height:100px;outline:none;line-height:1.5;overflow-y:hidden;}
+.ib-inp textarea::placeholder{color:var(--text3);}
+.snd-sq{width:40px;height:40px;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.snd-sq svg{width:16px;height:16px;}
+.wa-snd{background:#1a7a5e;}.ig-snd{background:linear-gradient(135deg,#6a11cb,#c94040);}
+.ib-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--text3);}
+.ib-empty svg{width:40px;height:40px;opacity:.2;}
+/* BRIEFING */
+.brf-sc{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;}
+.brf-ttl{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);}
+.brf-sub{font-size:12.5px;color:var(--text3);}
+.brf-card{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.brf-lbl{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.bta{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:9px;padding:10px 13px;font-family:'Instrument Sans',sans-serif;font-size:13px;color:var(--text);resize:none;height:88px;outline:none;line-height:1.5;}
+.bta::placeholder{color:var(--text3);}
+.bpres{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.bpre{font-size:11.5px;padding:4px 10px;border-radius:7px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;}
+.bpre:hover{border-color:var(--border2);color:var(--text);}
+.brf-ag-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.braf{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;font-size:11px;color:var(--text3);}
+.braf:hover{border-color:var(--border2);color:var(--text2);}
+.braf.on{color:var(--text);}
+.braf.on.mo{border-color:#7c6fff;background:#1a1640;}.braf.on.um{border-color:#ff7043;background:#1e0e00;}.braf.on.aic{border-color:#1fd18a;background:#061a0f;}.braf.on.at{border-color:#29b6f6;background:#051520;}.braf.on.ri{border-color:#ec407a;background:#1a0610;}
+.brf-go{width:100%;padding:12px;border-radius:10px;border:none;background:var(--acc);color:#fff;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.brf-go:hover{opacity:.85;}
+.brf-go:disabled{opacity:.3;cursor:not-allowed;}
+.brf-res{display:flex;flex-direction:column;gap:10px;}
+.brc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;}
+.brc-hd{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.brc-nm{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);}
+.brc-role{font-size:10.5px;color:var(--text3);}
+.brc-body{font-size:13px;color:var(--text2);line-height:1.65;}
+.brc-loading{display:flex;gap:3px;}
+/* INTEGRATIONS */
+.int-sc{flex:1;overflow-y:auto;padding:18px;}
+.int-ttl{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px;}
+.int-sub{font-size:12.5px;color:var(--text3);margin-bottom:14px;}
+.int-sec{background:var(--bg1);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+.int-sec-hd{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.int-sec-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.int-sec-ico.wa{background:#0a2018;}.int-sec-ico.ig{background:#1a0820;}.int-sec-ico.api{background:#1a1640;}
+.int-sec-ico svg{width:16px;height:16px;}
+.int-sec-nm{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);}
+.int-sec-desc{font-size:11px;color:var(--text3);}
+.int-badge{margin-left:auto;font-size:10px;padding:3px 9px;border-radius:7px;}
+.int-badge.on{background:var(--gbg);color:var(--green);}.int-badge.off{background:var(--bg2);color:var(--text3);}
+.int-body{padding:14px 15px;}
+.int-step{display:flex;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--text2);line-height:1.6;}
+.int-sn{width:20px;height:20px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);flex-shrink:0;margin-top:2px;}
+.int-inp{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);outline:none;margin-top:6px;}
+.int-inp::placeholder{color:var(--text3);}
+.int-btn{padding:8px 16px;border-radius:7px;border:none;font-family:'Instrument Sans',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:10px;color:#fff;}
+.int-btn.wa{background:#1a7a5e;}.int-btn.ig{background:linear-gradient(135deg,#6a11cb,#c94040);}.int-btn.api{background:var(--acc);}
+.int-btn:hover{opacity:.85;}
+.warn{border-radius:8px;padding:10px 13px;font-size:11.5px;line-height:1.6;margin-top:10px;background:#1a1000;border:1px solid rgba(245,166,35,.2);color:var(--amber);}
+.warn.ig{background:var(--pbg);border-color:rgba(224,64,251,.2);color:var(--pink);}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="sb">
+  <div class="sb-logo">
+    <div class="sb-gem"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M7 1l1.6 3.2 3.4.5-2.5 2.4.6 3.3L7 8.8 3.9 10.4l.6-3.3L2 4.7l3-.4z"/></svg></div>
+    <div><div class="sb-nm">Command</div><div class="sb-st">Crypto &amp; Forex HQ</div></div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-sec">Navegação</div>
+    <div class="ni on" id="n-ov" onclick="go('ov')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="1" y="1" width="4" height="4" rx="1"/><rect x="9" y="1" width="4" height="4" rx="1"/><rect x="1" y="9" width="4" height="4" rx="1"/><rect x="9" y="9" width="4" height="4" rx="1"/></svg>Visão Geral</div>
+    <div class="ni" id="n-ag" onclick="go('ag')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="7" cy="4.5" r="2.5"/><path d="M1.5 12c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg>Agentes IA</div>
+    <div class="ni" id="n-ib" onclick="go('ib')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 3h12v8a1 1 0 01-1 1H2a1 1 0 01-1-1V3z"/><path d="M1 3l6 5 6-5"/></svg>Inbox<span class="nbadge g">5</span></div>
+    <div class="ni" id="n-br" onclick="go('br')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="1" y="1" width="12" height="12" rx="2"/><path d="M4 5h6M4 8h4"/></svg>Briefing</div>
+    <div class="ni" id="n-in" onclick="go('in')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="3" cy="7" r="2"/><circle cx="11" cy="3" r="2"/><circle cx="11" cy="11" r="2"/><path d="M5 7h6M9.5 4.7L5 7M9.5 9.3L5 7"/></svg>Integrações</div>
+    <div class="sb-sec">Agentes</div>
+    <div id="sb-ag"></div>
+  </div>
+  <div class="sb-foot">
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;">
+      <div class="av usr" style="width:28px;height:28px;font-size:10px;">CF</div>
+      <div><div style="font-size:12px;font-weight:500;color:var(--text);">Trader</div><div style="font-size:9.5px;color:var(--text3);">Crypto &amp; Forex</div></div>
+    </div>
+  </div>
+</nav>
+<div class="main">
+  <div class="topbar">
+    <div class="tb-title" id="tb-title">Visão Geral</div>
+    <div class="tb-div"></div>
+    <div class="tb-sub" id="tb-sub">Dashboard de controlo</div>
+    <div class="tb-sp"></div>
+    <div class="tb-pill"><div class="ldot"></div>&nbsp;Mercado aberto</div>
+    <div class="tb-pill" style="margin-left:6px;"><span id="clk">--:--</span></div>
+  </div>
+  <div class="content">
+    <!-- OVERVIEW -->
+    <div class="view on" id="v-ov">
+      <div class="ov-sc">
+        <div class="kpi-row">
+          <div class="kpi k1"><div class="kpi-l">BTC/USD</div><div class="kpi-v">$67,420</div><div class="kpi-c up">▲ +2.14%</div></div>
+          <div class="kpi k2"><div class="kpi-l">ETH/USD</div><div class="kpi-v">$3,512</div><div class="kpi-c up">▲ +1.87%</div></div>
+          <div class="kpi k3"><div class="kpi-l">EUR/USD</div><div class="kpi-v">1.0842</div><div class="kpi-c dn">▼ −0.23%</div></div>
+          <div class="kpi k4"><div class="kpi-l">Mensagens</div><div class="kpi-v">12</div><div class="kpi-c nt">5 não lidas</div></div>
+        </div>
+        <div class="qa-row">
+          <div class="qa" onclick="go('ag','morgan')"><div class="qa-ico" style="background:#1a1640;"><svg viewBox="0 0 16 16" fill="none" stroke="#a09aff" stroke-width="1.6" stroke-linecap="round"><path d="M8 2l1.5 3L13 5.5 10.5 8l.5 3.5L8 10 5 11.5l.5-3.5L3 5.5 7 5z"/></svg></div><div class="qa-lbl" style="color:#a09aff;">Morgan</div></div>
+          <div class="qa" onclick="go('ag','uma')"><div class="qa-ico" style="background:#1e0f00;"><svg viewBox="0 0 16 16" fill="none" stroke="#ff9a70" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="5.5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div><div class="qa-lbl" style="color:#ff9a70;">Uma</div></div>
+          <div class="qa" onclick="go('ag','aira')"><div class="qa-ico" style="background:#061a10;"><svg viewBox="0 0 16 16" fill="none" stroke="#3debb0" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="3" width="12" height="9" rx="2"/><path d="M5 14h6M8 12v2"/></svg></div><div class="qa-lbl" style="color:#3debb0;">Aira</div></div>
+          <div class="qa" onclick="go('ib','wa')"><div class="qa-ico" style="background:#0a2018;"><svg viewBox="0 0 16 16" fill="none" stroke="#1fd18a" stroke-width="1.6" stroke-linecap="round"><path d="M13 2H3a1 1 0 00-1 1v8a1 1 0 001 1h2l3 2 3-2h2a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg></div><div class="qa-lbl" style="color:#1fd18a;">WhatsApp</div></div>
+          <div class="qa" onclick="go('ib','ig')"><div class="qa-ico" style="background:#1a0820;"><svg viewBox="0 0 16 16" fill="none" stroke="#e040fb" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="3"/><circle cx="11.5" cy="4.5" r=".6" fill="#e040fb"/></svg></div><div class="qa-lbl" style="color:#e040fb;">Instagram</div></div>
+        </div>
+        <div class="ov-grid">
+          <div class="panel"><div class="panel-hd">Agentes online</div><div id="ov-ags"></div></div>
+          <div class="panel"><div class="panel-hd">Inbox recente</div><div id="ov-msgs"></div></div>
+        </div>
+        <div class="ov-grid">
+          <div class="panel"><div class="panel-hd">Mercado</div><div id="ov-tkr"></div></div>
+          <div class="panel"><div class="panel-hd">Briefing rápido</div>
+            <textarea class="qbta" id="qbta" placeholder="Descreve o projeto para a equipa..."></textarea>
+            <button class="lbtn" onclick="quickLaunch()">Lançar para a equipa ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- AGENTS -->
+    <div class="view" id="v-ag">
+      <div class="chat-shell">
+        <div class="clist" id="clist"></div>
+        <div class="chat-main" id="chat-main"></div>
+      </div>
+    </div>
+    <!-- INBOX -->
+    <div class="view" id="v-ib">
+      <div class="ib-shell">
+        <div class="ib-panel">
+          <div class="itabs">
+            <div class="itab wa on" id="itab-wa" onclick="switchITab('wa')"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M11 2H2a1 1 0 00-1 1v7a1 1 0 001 1h1.5l3 2 3-2H11a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg>WhatsApp</div>
+            <div class="itab ig" id="itab-ig" onclick="switchITab('ig')"><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="1" y="1" width="11" height="11" rx="2.5"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="9.5" cy="3.5" r=".5" fill="currentColor"/></svg>Instagram</div>
+          </div>
+          <div class="isrch"><input type="text" placeholder="Pesquisar..." id="isrch" oninput="filterConvs()"></div>
+          <div class="conv-list" id="conv-list"></div>
+        </div>
+        <div class="ib-main" id="ib-main">
+          <div class="ib-empty"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M3 7h34v22H22l-10 7-9-7V7z"/></svg><div style="font-size:12px;margin-top:8px;">Seleciona uma conversa</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- BRIEFING -->
+    <div class="view" id="v-br">
+      <div class="brf-sc">
+        <div><div class="brf-ttl">Briefing de Projeto</div><div class="brf-sub">Lança uma questão para a equipa. Cada agente responde da sua perspetiva.</div></div>
+        <div class="brf-card">
+          <div class="brf-lbl">Projeto ou questão</div>
+          <textarea class="bta" id="brf-inp" placeholder="Ex: Vamos lançar uma newsletter de sinais crypto/forex. Estratégia, marca, UX, copy e execução?"></textarea>
+          <div class="bpres">
+            <button class="bpre" onclick="setBrf('Queremos lançar um produto SaaS para traders de forex. Estratégia, identidade, UX e copy — o que recomendam?')">Produto para traders</button>
+            <button class="bpre" onclick="setBrf('Vamos criar uma comunidade paga de análise crypto/forex. Como posicioná-la e comunicá-la?')">Comunidade de análise</button>
+            <button class="bpre" onclick="setBrf('Precisamos de redesenhar o funil de conversão para clientes crypto. O que cada área recomenda?')">Redesenhar funil</button>
+            <button class="bpre" onclick="setBrf('Expansão europeia de crypto regulado (MiCA). Riscos, oportunidades e plano?')">Expansão europeia</button>
+          </div>
+        </div>
+        <div class="brf-card">
+          <div class="brf-lbl">Agentes que respondem</div>
+          <div class="brf-ag-grid" id="brf-ag-grid"></div>
+        </div>
+        <button class="brf-go" id="brf-go" onclick="launchBrf()">Lançar briefing para a equipa ↗</button>
+        <div class="brf-res" id="brf-res"></div>
+      </div>
+    </div>
+    <!-- INTEGRATIONS -->
+    <div class="view" id="v-in">
+      <div class="int-sc">
+        <div class="int-ttl">Integrações</div>
+        <div class="int-sub">Liga os teus canais para gerir tudo num só lugar.</div>
+        <div class="int-sec">
+          <div class="int-sec-hd">
+            <div class="int-sec-ico wa"><svg viewBox="0 0 16 16" fill="none" stroke="#1fd18a" stroke-width="1.5" stroke-linecap="round"><path d="M13 2H3a1 1 0 00-1 1v8a1 1 0 001 1h2l3 2 3-2h2a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg></div>
+            <div><div class="int-sec-nm">WhatsApp Business API</div><div class="int-sec-desc">Recebe e responde mensagens diretamente aqui</div></div>
+            <span class="int-badge off" id="wa-badge">Não ligado</span>
+          </div>
+          <div class="int-body">
+            <div class="int-step"><div class="int-sn">1</div><div>Cria conta em <strong>Meta for Developers</strong> e ativa a WhatsApp Business API.</div></div>
+            <div class="int-step"><div class="int-sn">2</div><div>Em <strong>WhatsApp → API Setup</strong>, obtém o teu Access Token permanente.</div></div>
+            <div class="int-step"><div class="int-sn">3</div><div>Cola o token e número verificado abaixo e clica em Ligar.</div></div>
+            <input class="int-inp" type="password" id="wa-tok" placeholder="EAABxxxx... (WhatsApp Access Token)">
+            <input class="int-inp" type="text" id="wa-ph" placeholder="+351912345678" style="margin-top:6px;">
+            <button class="int-btn wa" onclick="connectWA()">Ligar WhatsApp</button>
+            <div class="warn">⚠ Integração real requer backend para webhooks Meta. Neste dashboard funciona em modo demonstração.</div>
+          </div>
+        </div>
+        <div class="int-sec">
+          <div class="int-sec-hd">
+            <div class="int-sec-ico ig"><svg viewBox="0 0 16 16" fill="none" stroke="#e040fb" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="3"/><circle cx="11.5" cy="4.5" r=".7" fill="#e040fb"/></svg></div>
+            <div><div class="int-sec-nm">Instagram Direct API</div><div class="int-sec-desc">Gere DMs de leads e seguidores aqui</div></div>
+            <span class="int-badge off" id="ig-badge">Não ligado</span>
+          </div>
+          <div class="int-body">
+            <div class="int-step"><div class="int-sn">1</div><div>Converte para <strong>Instagram Professional</strong> (Creator ou Business).</div></div>
+            <div class="int-step"><div class="int-sn">2</div><div>No <strong>Meta for Developers</strong>, ativa <code style="font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bg3);padding:1px 5px;border-radius:3px;">instagram_manage_messages</code>.</div></div>
+            <div class="int-step"><div class="int-sn">3</div><div>Gera um User Access Token de longa duração e cola abaixo.</div></div>
+            <input class="int-inp" type="password" id="ig-tok" placeholder="IGQVJxx... (Instagram Graph API Token)">
+            <input class="int-inp" type="text" id="ig-usr" placeholder="@o_teu_utilizador" style="margin-top:6px;">
+            <button class="int-btn ig" onclick="connectIG()">Ligar Instagram</button>
+            <div class="warn ig">⚠ Instagram Messaging API requer aprovação Meta para contas Business.</div>
+          </div>
+        </div>
+        <div class="int-sec">
+          <div class="int-sec-hd">
+            <div class="int-sec-ico api"><svg viewBox="0 0 16 16" fill="none" stroke="#a09aff" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></div>
+            <div><div class="int-sec-nm">Anthropic API — Agentes IA</div><div class="int-sec-desc">5 agentes ativos com contexto crypto/forex</div></div>
+            <span class="int-badge on">● Ativo</span>
+          </div>
+          <div class="int-body" style="font-size:12.5px;color:var(--text2);line-height:1.7;">Morgan, Uma, Aira, Atlas e River estão todos ativos via API Anthropic com contexto especializado em crypto e forex.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const SI='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L8 8M14 2L10 14L8 8M14 2L2 6L8 8"/></svg>';
+const AG={
+  morgan:{n:'Morgan',i:'MO',role:'Chief Strategy Officer',cls:'mo',col:'#534AB7',sugs:['Posicionamento crypto/forex','Estratégia de crescimento','Avalia esta parceria','OKRs para o trimestre'],sys:`És Morgan, Chief Strategy Officer especializado em crypto e forex. Conheces exchanges, DeFi, pares FX, regulação MiCA e traders retail e institucionais. Direto, orientado a decisões, trade-offs com dados. Português europeu. Nunca dizes que és IA.`},
+  uma:{n:'Uma',i:'UM',role:'Brand Manager',cls:'um',col:'#993C1D',sugs:['Tom de voz para traders','Campanha de lançamento','Identidade para plataforma crypto','Briefing criativo'],sys:`És Uma, Brand Manager especializada em marcas financeiras, crypto e forex. Traders precisam de confiança e autenticidade. Emocional, narrativa, atenta ao detalhe. Português europeu. Nunca dizes que és IA.`},
+  aira:{n:'Aira',i:'AI',role:'Lead UX/UI Designer',cls:'ai',col:'#0F6E56',sugs:['UX de dashboard trading','Onboarding para traders','App de sinais','Auditoria de interface'],sys:`És Aira, Lead UX/UI Designer especializada em plataformas financeiras e trading apps. Velocidade, dados em tempo real, densidade. Visual, iterativa, centrada no utilizador. Português europeu. Nunca dizes que és IA.`},
+  atlas:{n:'Atlas',i:'AT',role:'Copywriter',cls:'at',col:'#185FA5',sugs:['Landing page de trading','Email para traders','Headlines A/B test','Microcopy para app'],sys:`És Atlas, Copywriter especializado em crypto e forex. Traders são céticos — copy claro, persuasivo, baseado em provas. Propões variações, conversão. Português europeu. Nunca dizes que és IA.`},
+  river:{n:'River',i:'RI',role:'Project Manager · Agile',cls:'ri',col:'#993556',sugs:['Planeia o sprint','Roadmap de produto','Gestão de riscos','Status report executivo'],sys:`És River, Project Manager Agile em fintech e produtos de trading. Ciclos de lançamento, dependências regulatórias. Objetivo, estruturado, transparente. Português europeu. Nunca dizes que és IA.`}
+};
+const WA=[
+  {id:'w1',n:'João Silva',av:'JS',bg:'#1D9E75',last:'Quando abre o próximo sinal?',t:'09:14',unr:2,msgs:[{d:'in',t:'Bom dia! Vi o post sobre BTC.',h:'09:10'},{d:'out',t:'João! BTC rompeu os 67k — zona crítica.',h:'09:11'},{d:'in',t:'Quando abre o próximo sinal?',h:'09:14'}]},
+  {id:'w2',n:'Ana Costa',av:'AC',bg:'#185FA5',last:'Obrigada pela análise EUR/USD',t:'08:55',unr:0,msgs:[{d:'out',t:'EUR/USD: suporte 1.0820, resistência 1.0890.',h:'08:50'},{d:'in',t:'Obrigada pela análise EUR/USD',h:'08:55'}]},
+  {id:'w3',n:'Grupo Traders PT',av:'GP',bg:'#534AB7',last:'Alguém short XAUUSD?',t:'08:30',unr:3,msgs:[{d:'in',t:'BTC a testar os 67k 👀',h:'08:20'},{d:'in',t:'Alguém está short em XAUUSD?',h:'08:30'}]},
+];
+const IG=[
+  {id:'i1',n:'trader_lisboa',av:'TL',bg:'#993556',last:'Fazes mentoria?',t:'10:22',unr:2,msgs:[{d:'in',t:'Adoro o teu conteúdo de crypto! 🔥',h:'10:18'},{d:'in',t:'Fazes mentoria?',h:'10:22'}]},
+  {id:'i2',n:'forex_ines',av:'FI',bg:'#0F6E56',last:'Quando sai o próximo post?',t:'09:45',unr:0,msgs:[{d:'out',t:'Obrigado pelo like!',h:'09:40'},{d:'in',t:'Quando sai o próximo post de análise?',h:'09:45'}]},
+  {id:'i3',n:'crypto.pt.official',av:'CP',bg:'#639922',last:'Parceria — quando falas?',t:'Ontem',unr:0,msgs:[{d:'in',t:'Maior comunidade crypto PT. Parceria — quando podes falar?',h:'Ontem'}]},
+];
+let S={v:'ov',ag:'morgan',iTab:'wa',conv:null,convos:{morgan:[],uma:[],aira:[],atlas:[],river:[]},loading:false,brfAgs:new Set(['morgan','uma','aira','atlas','river'])};
+const $=id=>document.getElementById(id);
+const now=()=>new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+setInterval(()=>{$('clk').textContent=new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});},1000);$('clk').textContent=now();
+const TITLES={ov:'Visão Geral',ag:'Agentes IA',ib:'Inbox Unificada',br:'Briefing',in:'Integrações'};
+const SUBS={ov:'Dashboard de controlo',ag:'Fala com os teus especialistas',ib:'WhatsApp + Instagram',br:'Lança projetos para a equipa',in:'Liga os teus canais'};
+function go(v,sub){
+  S.v=v;document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));document.querySelectorAll('.ni').forEach(e=>e.classList.remove('on'));
+  $('v-'+v).classList.add('on');const ni=$('n-'+v);if(ni)ni.classList.add('on');
+  $('tb-title').textContent=TITLES[v]||v;$('tb-sub').textContent=SUBS[v]||'';
+  if(v==='ag'){renderClist();if(sub)switchAg(sub);else renderChat();}
+  if(v==='ib'){renderConvList();renderIbMain();if(sub)switchITab(sub);}
+  if(v==='br')renderBrfAgGrid();
+  renderSbAg();
+}
+function renderSbAg(){$('sb-ag').innerHTML=Object.entries(AG).map(([id,a])=>`<div class="agr ${S.v==='ag'&&S.ag===id?'on':''}" onclick="go('ag','${id}')"><div class="av ${a.cls}" style="width:24px;height:24px;font-size:8px;">${a.i}</div><div style="flex:1;min-width:0;font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.n}</div><div class="ondot"></div></div>`).join('');}
+function renderOverview(){
+  $('ov-ags').innerHTML=Object.entries(AG).map(([id,a])=>`<div class="ov-ar" onclick="go('ag','${id}')"><div class="av ${a.cls}" style="width:26px;height:26px;font-size:8px;">${a.i}</div><div style="flex:1;"><div style="font-size:12.5px;font-weight:500;color:var(--text);">${a.n}</div><div style="font-size:10px;color:var(--text3);">${a.role}</div></div><button class="sm-btn" onclick="event.stopPropagation();go('ag','${id}')">Falar</button></div>`).join('');
+  const prev=[{src:'wa',fr:'João Silva',tx:'Quando abre o próximo sinal?',t:'09:14'},{src:'ig',fr:'trader_lisboa',tx:'Fazes mentoria?',t:'10:22'},{src:'wa',fr:'Grupo Traders PT',tx:'Alguém short XAUUSD?',t:'08:30'}];
+  $('ov-msgs').innerHTML=prev.map(p=>`<div class="ov-mr" onclick="go('ib','${p.src}')"><div class="src-ico ${p.src}">${p.src==='wa'?`<svg viewBox="0 0 13 13" fill="none" stroke="#1fd18a" stroke-width="1.3" stroke-linecap="round"><path d="M11 2H2a1 1 0 00-1 1v7a1 1 0 001 1h1.5l3 2 3-2H11a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg>`:`<svg viewBox="0 0 13 13" fill="none" stroke="#e040fb" stroke-width="1.3" stroke-linecap="round"><rect x="1" y="1" width="11" height="11" rx="2.5"/><circle cx="6.5" cy="6.5" r="2.5"/></svg>`}</div><div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:500;color:var(--text);">${p.fr}</div><div style="font-size:10.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.tx}</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-size:9.5px;color:var(--text3);">${p.t}</div><div class="udot ${p.src}" style="margin-left:auto;margin-top:3px;"></div></div></div>`).join('');
+  const tickers=[{s:'BTC/USD',p:'$67,420',c:'+2.14%',up:true},{s:'ETH/USD',p:'$3,512',c:'+1.87%',up:true},{s:'EUR/USD',p:'1.0842',c:'−0.23%',up:false},{s:'XAU/USD',p:'$2,342',c:'+0.51%',up:true},{s:'GBP/USD',p:'1.2687',c:'−0.18%',up:false},{s:'SOL/USD',p:'$178',c:'+3.22%',up:true}];
+  $('ov-tkr').innerHTML=tickers.map(t=>`<div class="tkr"><span class="ts">${t.s}</span><span class="ts">${t.p}</span><span class="tc ${t.up?'up':'dn'}">${t.up?'▲':'▼'} ${t.c}</span></div>`).join('');
+}
+function quickLaunch(){const t=($('qbta').value||'').trim();if(!t)return;$('brf-inp').value=t;go('br');setTimeout(()=>launchBrf(),200);}
+function renderClist(){$('clist').innerHTML=Object.entries(AG).map(([id,a])=>{const msgs=S.convos[id].filter(m=>m.role!=='typing');return`<div class="cli ${id===S.ag?'on':''}" onclick="switchAg('${id}')"><div class="av ${a.cls}" style="width:30px;height:30px;font-size:9px;">${a.i}</div><div style="flex:1;min-width:0;"><div class="cli-nm">${a.n}</div><div class="cli-la">${msgs.length?msgs[msgs.length-1].content.substring(0,28)+'...':'Pronto para ajudar'}</div></div></div>`;}).join('');}
+function switchAg(id){S.ag=id;renderClist();renderChat();renderSbAg();}
+function renderChat(){
+  const a=AG[S.ag];const msgs=S.convos[S.ag];const panel=$('chat-main');
+  const hd=`<div class="chat-hd"><div class="av ${a.cls}" style="width:34px;height:34px;font-size:10px;">${a.i}</div><div><div class="chat-hd-nm">${a.n}</div><div class="chat-hd-role">${a.role}</div></div><div class="chat-hd-r"><button class="hdbtn" onclick="clearCh()"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 2l7 7M9 2l-7 7"/></svg>Limpar</button><button class="hdbtn" onclick="exportCh()"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M5.5 1v6M3 5l2.5 2.5L8 5M1 9h9"/></svg>Exportar</button></div></div>`;
+  if(msgs.length===0){
+    panel.innerHTML=hd+`<div class="empty-ch"><div class="av ${a.cls}" style="width:52px;height:52px;font-size:15px;">${a.i}</div><div class="ec-nm">${a.n}</div><div class="ec-desc">${a.role}<br><span style="color:var(--text3);font-size:11px;">Especialista em crypto &amp; forex</span></div></div><div class="sugs">${a.sugs.map(s=>`<button class="sug" onclick="sendSug('${s.replace(/'/g,"&#39;")}')">${s}</button>`).join('')}</div><div class="inp-row"><textarea id="ai" placeholder="Escreve para ${a.n}..." rows="1" onkeydown="ak(event)" oninput="ar(this)"></textarea><button class="snd" style="background:${a.col};" onclick="sendMsg()" id="snd-btn"></button></div>`;
+    const sb=document.getElementById('snd-btn');if(sb)sb.innerHTML=SI;return;
+  }
+  const bubs=msgs.map(m=>{
+    if(m.role==='typing')return`<div class="msg agent"><div class="av ${a.cls}" style="width:26px;height:26px;font-size:8px;">${a.i}</div><div><div class="tbub"><div class="td"></div><div class="td"></div><div class="td"></div></div></div></div>`;
+    if(m.role==='user')return`<div class="msg user"><div class="av usr" style="width:26px;height:26px;font-size:9px;">Eu</div><div><div class="bub">${esc(m.content)}</div><div class="mt">${m.time||''}</div></div></div>`;
+    return`<div class="msg agent"><div class="av ${a.cls}" style="width:26px;height:26px;font-size:8px;">${a.i}</div><div><div class="bub">${esc(m.content)}</div><div class="mt">${m.time||''}</div></div></div>`;
+  }).join('');
+  panel.innerHTML=hd+`<div class="msgs-area" id="msgs-p">${bubs}</div><div class="sugs"></div><div class="inp-row"><textarea id="ai" placeholder="Escreve para ${a.n}..." rows="1" onkeydown="ak(event)" oninput="ar(this)" ${S.loading?'disabled':''}></textarea><button class="snd" style="background:${a.col};" onclick="sendMsg()" ${S.loading?'disabled':''} id="snd-btn"></button></div>`;
+  const sb=document.getElementById('snd-btn');if(sb)sb.innerHTML=SI;
+  const mp=$('msgs-p');if(mp)mp.scrollTop=mp.scrollHeight;
+  const inp=$('ai');if(inp&&!S.loading)setTimeout(()=>inp.focus(),40);
+}
+function sendSug(t){const i=$('ai');if(i)i.value=t;sendMsg();}
+function ak(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function ar(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px';el.style.overflowY=el.scrollHeight>110?'auto':'hidden';}
+async function sendMsg(){
+  if(S.loading)return;const inp=$('ai');const text=(inp?inp.value:'').trim();if(!text)return;
+  inp.value='';inp.style.height='40px';
+  S.convos[S.ag].push({role:'user',content:text,time:now()});S.convos[S.ag].push({role:'typing'});
+  S.loading=true;renderClist();renderChat();
+  try{
+    const a=AG[S.ag];const am=S.convos[S.ag].filter(m=>m.role==='user'||m.role==='assistant').map(m=>({role:m.role==='user'?'user':'assistant',content:m.content}));
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:a.sys,messages:am})});
+    const d=await r.json();const reply=d.content?.find(b=>b.type==='text')?.text||'Sem resposta.';
+    S.convos[S.ag]=S.convos[S.ag].filter(m=>m.role!=='typing');S.convos[S.ag].push({role:'assistant',content:reply,time:now()});
+  }catch(e){S.convos[S.ag]=S.convos[S.ag].filter(m=>m.role!=='typing');S.convos[S.ag].push({role:'assistant',content:'Erro de ligação à API.',time:now()});}
+  S.loading=false;renderClist();renderChat();
+}
+function clearCh(){S.convos[S.ag]=[];renderClist();renderChat();}
+function exportCh(){
+  const a=AG[S.ag];const lines=[`Conversa com ${a.n} (${a.role})`,`Data: ${new Date().toLocaleDateString('pt-PT')}`,'','---',''];
+  S.convos[S.ag].filter(m=>m.role!=='typing').forEach(m=>{lines.push(`[${m.time}] ${m.role==='user'?'Eu':a.n}:`);lines.push(m.content);lines.push('');});
+  const b=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download=`${a.n.toLowerCase()}-${Date.now()}.txt`;l.click();URL.revokeObjectURL(u);
+}
+function switchITab(tab){S.iTab=tab;S.conv=null;['wa','ig'].forEach(t=>{const el=$('itab-'+t);el.className='itab '+t+(tab===t?' on':'');});renderConvList();renderIbMain();}
+function getConvs(){return S.iTab==='wa'?WA:IG;}
+function filterConvs(){renderConvList();}
+function renderConvList(){
+  const convs=getConvs();const q=($('isrch').value||'').toLowerCase();const f=q?convs.filter(c=>c.n.toLowerCase().includes(q)):convs;
+  $('conv-list').innerHTML=f.map(c=>`<div class="crow ${S.conv===c.id?'on':''}" onclick="openConv('${c.id}')"><div class="cav" style="background:${c.bg}">${c.av}</div><div class="cinfo"><div class="cnm">${c.n}</div><div class="clast">${c.last}</div></div><div class="cmeta"><div class="ctime">${c.t}</div>${c.unr?`<div class="cunr ${S.iTab}">${c.unr}</div>`:''}</div></div>`).join('');
+}
+function aiSugs(msgs){const last=msgs.filter(m=>m.d==='in').slice(-1)[0];if(!last)return[];const t=last.t.toLowerCase();if(t.includes('sinal'))return['Próximo sinal ainda esta semana 📊','BTC em zona crítica, atenção'];if(t.includes('mentoria'))return['Sim! Envia DM para detalhes 🙌','Mais info na bio 🔗'];if(t.includes('parceria'))return['Boa ideia! Quando queres marcar call?'];if(t.includes('análise')||t.includes('post'))return['Saiu ontem no feed 📈','Análise EUR/USD às 18h hoje'];return['Obrigado pela mensagem! 🙏','Respondo em breve'];}
+function openConv(id){S.conv=id;renderConvList();renderIbMain();}
+function renderIbMain(){
+  const main=$('ib-main');
+  if(!S.conv){main.innerHTML=`<div class="ib-empty"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M3 7h34v22H22l-10 7-9-7V7z"/></svg><div style="font-size:12px;margin-top:8px;">Seleciona uma conversa</div></div>`;return;}
+  const convs=getConvs();const conv=convs.find(c=>c.id===S.conv);if(!conv)return;conv.unr=0;
+  const isWa=S.iTab==='wa';const srcColor=isWa?'#1fd18a':'#e040fb';
+  const srcIcon=isWa?`<svg viewBox="0 0 12 12" fill="none" stroke="${srcColor}" stroke-width="1.3" stroke-linecap="round"><path d="M10 2H2a1 1 0 00-1 1v6a1 1 0 001 1h1l3 2 3-2h1a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg>`:`<svg viewBox="0 0 12 12" fill="none" stroke="${srcColor}" stroke-width="1.3" stroke-linecap="round"><rect x="1" y="1" width="10" height="10" rx="2"/><circle cx="6" cy="6" r="2"/></svg>`;
+  const sugs=aiSugs(conv.msgs);const aiBar=sugs.length?`<div class="ai-bar"><div class="ai-lbl">IA sugere</div>${sugs.map(s=>`<button class="ai-chip" onclick="fillIb('${s.replace(/'/g,"&#39;")}')">${s}</button>`).join('')}</div>`:'';
+  const bubs=conv.msgs.map(m=>`<div class="im ${m.d}">${m.d==='in'?`<div class="im-av" style="background:${conv.bg}">${conv.av}</div>`:''}<div><div class="ibub">${esc(m.t)}</div><div class="itime" style="${m.d==='out'?'text-align:right':''}">${m.h}</div></div></div>`).join('');
+  main.innerHTML=`<div class="ich"><div class="cav" style="background:${conv.bg};width:32px;height:32px;font-size:11px;">${conv.av}</div><div><div class="ich-nm">${conv.n}</div><div class="ich-src">${srcIcon}&nbsp;${isWa?'WhatsApp':'Instagram DM'}</div></div><div class="ich-r"><button class="ai-rsp-btn" onclick="aiReply()"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="5.5" cy="3.5" r="2"/><path d="M1 10c0-2 2-3.5 4.5-3.5S10 8 10 10"/></svg>Sugerir resposta IA</button></div></div><div class="ib-msgs" id="ib-msgs-p">${bubs}</div>${aiBar}<div class="ib-inp"><textarea id="ib-ta" placeholder="Responder a ${conv.n}..." rows="1" onkeydown="ibKey(event,'${conv.id}')" oninput="ar(this)"></textarea><button class="snd-sq ${isWa?'wa-snd':'ig-snd'}" onclick="sendIb('${conv.id}')" id="ib-snd"></button></div>`;
+  document.getElementById('ib-snd').innerHTML=SI;const ip=$('ib-msgs-p');if(ip)ip.scrollTop=ip.scrollHeight;renderConvList();
+}
+function fillIb(t){const i=$('ib-ta');if(i){i.value=t;i.focus();}}
+function ibKey(e,id){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendIb(id);}}
+function sendIb(id){const inp=$('ib-ta');const text=(inp?inp.value:'').trim();if(!text)return;const convs=getConvs();const conv=convs.find(c=>c.id===id);if(!conv)return;conv.msgs.push({d:'out',t:text,h:now()});conv.last=text.substring(0,40);inp.value='';inp.style.height='40px';renderIbMain();renderConvList();}
+async function aiReply(){
+  const convs=getConvs();const conv=convs.find(c=>c.id===S.conv);if(!conv)return;
+  const last=conv.msgs.filter(m=>m.d==='in').slice(-1)[0];if(!last)return;
+  try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:150,messages:[{role:'user',content:`Recebi via ${S.iTab==='wa'?'WhatsApp':'Instagram DM'}:\n\n"${last.t}"\n\nSou trader crypto/forex. Sugere resposta autêntica e breve (1-2 frases). Só a resposta.`}]})});const d=await r.json();fillIb((d.content?.find(b=>b.type==='text')?.text||'').trim());}catch(e){fillIb('Obrigado pela mensagem! Respondo em breve 🙏');}
+}
+function renderBrfAgGrid(){$('brf-ag-grid').innerHTML=Object.entries(AG).map(([id,a])=>`<div class="braf ${S.brfAgs.has(id)?'on '+a.cls+(id==='aira'?'c':''):''}" onclick="toggleBrfAg('${id}')"><div class="av ${a.cls}" style="width:28px;height:28px;font-size:9px;">${a.i}</div>${a.n}</div>`).join('');}
+function toggleBrfAg(id){if(S.brfAgs.has(id)&&S.brfAgs.size===1)return;S.brfAgs.has(id)?S.brfAgs.delete(id):S.brfAgs.add(id);renderBrfAgGrid();}
+function setBrf(t){$('brf-inp').value=t;}
+async function launchBrf(){
+  const text=($('brf-inp').value||'').trim();if(!text)return;
+  const btn=$('brf-go');btn.disabled=true;btn.textContent='A processar...';$('brf-res').innerHTML='';
+  const agList=[...S.brfAgs];
+  agList.forEach(id=>{const a=AG[id];$('brf-res').innerHTML+=`<div class="brc" id="brc-${id}"><div class="brc-hd"><div class="av ${a.cls}" style="width:26px;height:26px;font-size:8px;">${a.i}</div><div><div class="brc-nm">${a.n}</div><div class="brc-role">${a.role}</div></div></div><div class="brc-loading" id="brc-b-${id}"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;});
+  await Promise.all(agList.map(async id=>{const a=AG[id];const el=$('brc-b-'+id);try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,system:a.sys,messages:[{role:'user',content:text}]})});const d=await r.json();const reply=d.content?.find(b=>b.type==='text')?.text||'Sem resposta.';if(el){el.className='brc-body';el.innerHTML=esc(reply);}}catch(e){if(el){el.className='brc-body';el.textContent='Erro de ligação.';}}}));
+  btn.disabled=false;btn.textContent='Lançar briefing para a equipa ↗';
+}
+function connectWA(){const t=($('wa-tok').value||'').trim();if(!t){alert('Cola o Access Token primeiro.');return;}const b=$('wa-badge');b.textContent='● Ligado';b.className='int-badge on';}
+function connectIG(){const t=($('ig-tok').value||'').trim();if(!t){alert('Cola o Access Token primeiro.');return;}const b=$('ig-badge');b.textContent='● Ligado';b.className='int-badge on';}
+renderSbAg();renderOverview();renderConvList();
+</script>
+</body>
+</html>
